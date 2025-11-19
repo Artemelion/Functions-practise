@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en, ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        // 2 числа, возвращает меньшее из них.
+        // function declaration (привычная функция)
+        function getMinNumber(a, b) 
+        {
+            return a < b ? a : b;
+        }
+
+        // Возводит переданное число в указанную степень.
+        function power(a, b)
+        {
+            return (a ** b);
+        }
+
+        // 2 числа и знак (+ - * /), выражение + результат.
+        function mathExpression(a, b, stringOperator)
+        {
+            switch (stringOperator) 
+            {
+                case '+':
+                    return a + b;
+                case '-':
+                    return a - b;
+                case '*':
+                    return a * b;
+                case '/':
+                    return a / b;
+                default:
+                    return 'Invalid operator';
+            }
+        }
+
+        
+        // Задания помощью function expression (стрелочные функции)
+        // Является ли переданное число простым?
+
+        let primeNumber = (number) => 
+        {
+            if (number <= 1) 
+            {
+                return false;
+            }
+            for (let i = 2; i < number; i++) 
+            {
+                if (number % i === 0) 
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+
+        // Выводит таблицу умножения для произвольного числа. Вывести от 2 до 9.
+
+        let printTable = (number) => 
+        {            
+            for (let i = 1; i <= 10; i++) 
+            {
+                console.log(number + " * " + i + " = " + (number * i));
+            }
+        }
+
+        for (let n = 2; n <= 9; n++) 
+        {
+            printTable(n);
+        }
+            
+
+        // Работу оператора %. 2 параметра и возвращает остаток от деления первого параметра на второй. Без оператора %.
+
+
+        let myMod = (a, b) => 
+        {
+            return a - ((a / b) * b);
+        }
+
+        // От 1 до 5 чисел и возвращает их сумму.
+        let sumNumbers = (...args) => 
+        {
+            let sum = 0;
+            for (let i = 0; i < args.length; i++) 
+            {
+                sum += args[i];
+            }
+            return sum;
+        }
+
+       
+
+        // От 1 до 5 чисел и возвращает большее из них.
+        let maxNumbers = (...args) => 
+        {
+            let max = args[0];
+            for (let i = 0; i < args.length; i++) 
+            {
+                let num = args[i];
+            
+                if (num > max) 
+                {
+                    max = num;
+                }
+            }
+            return max;
+        }
+                
+
+
+    </script>
+    
+</body>
+</html>
